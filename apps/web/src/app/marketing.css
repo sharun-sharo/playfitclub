@@ -2037,6 +2037,18 @@ a.fp-btn-dark:hover {
   background: #10241c;
   color: #f4fbf8;
   cursor: default;
+  text-decoration: none;
+}
+
+a.fp-store-badge {
+  cursor: pointer;
+}
+
+a.fp-store-badge:hover,
+a.fp-store-badge:focus-visible {
+  border-color: #c6f531;
+  background: #163028;
+  color: #f4fbf8;
 }
 
 .fp-store-icon {

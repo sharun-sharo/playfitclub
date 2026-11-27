@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SeoLanding, SeoRequirements } from "@/components/marketing/seo-landing";
+import { GOOGLE_PLAY_URL } from "@/lib/google-play";
 import { fitRunMetadata, fitRunSoftwareJsonLd } from "@/lib/site-metadata";
 
 export const metadata: Metadata = fitRunMetadata;
@@ -92,8 +93,11 @@ export default function FitRunLandingPage() {
           <SeoRequirements />
           <p className="fp-lead">
             Ready to try it? Start from{" "}
-            <Link href="/play">Play Demo</Link>, or read more about{" "}
-            <Link href="/online-running-games">online running games</Link> and{" "}
+            <Link href="/play">Play Demo</Link>, get the Android app on{" "}
+            <a href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer">
+              Google Play
+            </a>
+            , or read more about <Link href="/online-running-games">online running games</Link> and{" "}
             <Link href="/webcam-games">webcam games</Link>.
           </p>
         </div>

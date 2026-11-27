@@ -28,7 +28,7 @@ export default function TermsPage() {
           PlayFit Club is a fitness game. Fit Run runs on the player&apos;s phone. The phone camera detects a jump, a squat, or a lane move. Video is not stored and is not uploaded. Pose stays on the device. You can mirror the phone to a TV or laptop if you want. Fit Fight and Fit Dance are coming soon and are not playable yet.
         </p>
         <p>
-          The website is the service. The PlayFit Club Android app loads that website. A future iOS app is intended to load the same website. The site says PlayFit Club is coming to iOS and Android.
+          The website is the service. The PlayFit Club Android app loads that website. A future iOS app is intended to load the same website. The site says the Android app is on Google Play and that an iOS app is coming soon.
         </p>
 
         <h2>Accounts</h2>

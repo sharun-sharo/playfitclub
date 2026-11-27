@@ -3,6 +3,7 @@ import Link from "next/link";
 import { TrackedExternal, TrackedLink } from "@/components/analytics/tracked-link";
 import { BrandLogo } from "@/components/marketing/brand-logo";
 import { CopyrightYear } from "@/components/marketing/copyright-year";
+import { GOOGLE_PLAY_URL } from "@/lib/google-play";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const links = [
@@ -23,12 +24,14 @@ export function SiteFooter({ prefix = "" }: { prefix?: "" | "/" }) {
     <footer className="fp-footer">
       <section className="fp-wrap fp-footer-apps" aria-labelledby="mobile-apps-title">
         <h2 id="mobile-apps-title">Your Fitness Game. Now Going Mobile.</h2>
-        <p className="fp-footer-apps-copy">PlayFit Club iOS and Android apps are coming soon. Until then, play in your browser on a laptop or phone.</p>
+        <p className="fp-footer-apps-copy">
+          PlayFit Club is on Google Play for Android. An iOS app is coming soon. You can also play in the browser on a laptop or phone.
+        </p>
         <div className="fp-store-badges">
-          <StoreBadge name="App Store" label="Coming soon on the App Store">
+          <StoreBadge name="App Store" kicker="Coming soon" label="Coming soon on the App Store">
             <AppStoreMark />
           </StoreBadge>
-          <StoreBadge name="Google Play" label="Coming soon on Google Play">
+          <StoreBadge name="Google Play" kicker="Get it on" label="Get it on Google Play" href={GOOGLE_PLAY_URL}>
             <GooglePlayMark />
           </StoreBadge>
         </div>
@@ -75,14 +78,38 @@ export function SiteFooter({ prefix = "" }: { prefix?: "" | "/" }) {
   );
 }
 
-function StoreBadge({ name, label, children }: { name: string; label: string; children: ReactNode }) {
-  return (
-    <div className="fp-store-badge" role="img" aria-label={label}>
+function StoreBadge({
+  name,
+  label,
+  kicker,
+  href,
+  children,
+}: {
+  name: string;
+  label: string;
+  kicker: string;
+  href?: string;
+  children: ReactNode;
+}) {
+  const inner = (
+    <>
       {children}
       <span className="fp-store-badge-copy">
-        <span className="fp-store-badge-kicker">Coming soon</span>
+        <span className="fp-store-badge-kicker">{kicker}</span>
         <span className="fp-store-badge-name">{name}</span>
       </span>
+    </>
+  );
+  if (href) {
+    return (
+      <a className="fp-store-badge" href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+        {inner}
+      </a>
+    );
+  }
+  return (
+    <div className="fp-store-badge" role="img" aria-label={label}>
+      {inner}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SeoLanding, SeoRequirements } from "@/components/marketing/seo-landing";
+import { GOOGLE_PLAY_URL } from "@/lib/google-play";
 import { browserGamesMetadata } from "@/lib/site-metadata";
 
 export const metadata: Metadata = browserGamesMetadata;
@@ -58,7 +59,13 @@ export default function BrowserGamesPage() {
           <div className="fp-statements">
             <article>
               <h3>No game download</h3>
-              <p>Start from Play Demo. The experience loads in the browser. Store apps for iOS and Android are coming soon; until then, browser play is the path.</p>
+              <p>
+                Start from Play Demo. The experience loads in the browser. The Android app is also on{" "}
+                <a href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer">
+                  Google Play
+                </a>
+                . An iOS app is coming soon.
+              </p>
             </article>
             <article>
               <h3>Laptop or phone</h3>

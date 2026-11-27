@@ -11,6 +11,7 @@ import { Reveal } from "@/components/marketing/reveal";
 import { ScoreBoard } from "@/components/marketing/score-board";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteNav } from "@/components/marketing/site-nav";
+import { GOOGLE_PLAY_URL } from "@/lib/google-play";
 import { homeMetadata } from "@/lib/site-metadata";
 
 export const metadata: Metadata = homeMetadata;
@@ -93,6 +94,9 @@ export default function HomePage() {
                 <TrackedLink className="fp-btn fp-btn-primary" href="/play" events={[{ name: "play_clicked", params: { surface: "home" } }]}>
                   Play Demo
                 </TrackedLink>
+                <a className="fp-btn fp-btn-ghost" href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer">
+                  Get it on Google Play
+                </a>
               </div>
             </Reveal>
             <Reveal className="fp-experience-visual">
