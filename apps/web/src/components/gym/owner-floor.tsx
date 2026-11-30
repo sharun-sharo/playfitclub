@@ -15,7 +15,7 @@ interface Floor {
     subscription: { status: string; plan: string; startsAt: string; endsAt: string } | null;
   };
   games: Array<{ id: string; name: string; slug: string }>;
-  recent: Array<{ id: string; displayName: string; score: number; xp: number; completedAt: string | null }>;
+  recent: Array<{ id: string; displayName: string; score: number; xp: number; demo?: boolean; completedAt: string | null }>;
 }
 
 interface DirectoryPlayer {
@@ -171,7 +171,7 @@ export function OwnerFloor() {
           <ul className="fp-stack">
             {floor?.recent.map((row) => (
               <li key={row.id} className="fp-list-row">
-                <span>{row.displayName}</span>
+                <span>{row.displayName}{row.demo ? " (Demo)" : ""}</span>
                 <span>{row.score} · {row.xp} XP</span>
               </li>
             ))}

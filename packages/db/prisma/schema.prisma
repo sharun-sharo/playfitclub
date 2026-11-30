@@ -277,6 +277,8 @@ model WorkoutSession {
   xpAwarded      Int            @default(0)
   calories       Int?
   eligible       Boolean        @default(false)
+  /// True when the server started this run on the free demo clock (no paid subscription covered the player). Set by the server only. Demo runs stay in personal history but never count toward gym boards or gym totals.
+  isDemo         Boolean        @default(false)
   /// Gym of the player's active member seat at completion. Null when no seat covered that instant. Never taken from the phone or TV.
   gymIdAtSession String?
   gymAtSession   Gym?           @relation("WorkoutGymAttribution", fields: [gymIdAtSession], references: [id], onDelete: SetNull)

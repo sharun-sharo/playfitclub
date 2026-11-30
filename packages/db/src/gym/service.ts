@@ -321,6 +321,7 @@ async function rankedForGym(gymId: string, period: BoardPeriod, gameId: string |
     where: {
       gymIdAtSession: gymId,
       status: "COMPLETED",
+      isDemo: false,
       endedAt: {
         not: null,
         ...(window.start ? { gte: window.start } : {}),
@@ -358,7 +359,7 @@ export async function ownerFloor(userId: string, role: string) {
       where: { gymIdAtSession: gymId, status: "COMPLETED" },
       orderBy: { endedAt: "desc" },
       take: 8,
-      select: { id: true, score: true, xpAwarded: true, endedAt: true, user: { select: { displayName: true } } },
+      select: { id: true, score: true, xpAwarded: true, endedAt: true, isDemo: true, user: { select: { displayName: true } } },
     }),
   ]);
   const subscription = gym.subscriptions[0] ?? null;
@@ -380,6 +381,7 @@ export async function ownerFloor(userId: string, role: string) {
       displayName: row.user.displayName,
       score: row.score,
       xp: row.xpAwarded,
+      demo: row.isDemo,
       completedAt: row.endedAt?.toISOString() ?? null,
     })),
   };
@@ -413,7 +415,7 @@ export async function ownerDirectory(userId: string, role: string, input: { q?: 
   const stats = ids.length
     ? await prisma.workoutSession.groupBy({
         by: ["userId"],
-        where: { gymIdAtSession: gymId, status: "COMPLETED", userId: { in: ids } },
+        where: { gymIdAtSession: gymId, status: "COMPLETED", isDemo: false, userId: { in: ids } },
         _count: { _all: true },
         _max: { score: true, endedAt: true },
         _sum: { xpAwarded: true },
@@ -462,7 +464,7 @@ export async function playerHome(
     rankedForGym(gymId, "all", null),
     rankedForGym(gymId, options.period ?? "week", options.gameId ?? null),
     prisma.workoutSession.aggregate({
-      where: { userId, gymIdAtSession: gymId, status: "COMPLETED" },
+      where: { userId, gymIdAtSession: gymId, status: "COMPLETED", isDemo: false },
       _sum: { xpAwarded: true },
       _max: { score: true },
     }),

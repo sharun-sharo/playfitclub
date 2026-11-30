@@ -19,6 +19,7 @@ type Row = {
   xp: number;
   calories: number | null;
   eligible: boolean;
+  isDemo?: boolean;
 };
 
 function clock(ms: number) {
@@ -73,7 +74,7 @@ export function FitRunnerHistory() {
           {rows.map((row) => (
             <li key={row.id} className="rounded-2xl border border-white/10 bg-[#14181e] px-4 py-3 text-sm">
               <p className="text-[#BEFF39]">
-                {new Date(row.startedAt).toLocaleString()} · {row.eligible ? "Eligible" : "Stored, no workout XP"}
+                {new Date(row.startedAt).toLocaleString()}{row.isDemo ? " · Demo" : ""} · {row.eligible ? "Eligible" : "Stored, no workout XP"}
               </p>
               <p className="mt-1 text-[#d5deea]">
                 {clock(row.activeMs)} active · {Math.floor(row.distanceM)} m · score {row.score} · {row.tokens} tokens

@@ -83,6 +83,7 @@ import {
 } from "@/lib/vision/camera-status";
 import type { FramingCode } from "@/lib/vision/framing";
 import { openCamera, PoseEstimator, preloadPoseLandmarker, releaseCamera } from "@/lib/vision/pose-estimator";
+import { useRunSave } from "@/components/fitrunner-v2/use-run-save";
 import "./phone-hud.css";
 
 function sameCalib(current: PhoneCalibState, next: PhoneCalibState) {
@@ -242,6 +243,10 @@ export function PhoneFitRun({
   weightRef.current = weightKg;
   mutedRef.current = muted;
   endedRef.current = Boolean(gameOver) || demoOver;
+  /** Signed-in players only (server returns 401 for guests). Keyboard test runs are never saved. */
+  const runSave = useRunSave(runId, playing && !gameOver && !demoOver && !keyboardTest);
+  const runSaveRef = useRef(runSave);
+  runSaveRef.current = runSave;
 
   function readKeyboardTestFlag() {
     if (typeof window === "undefined") return false;
@@ -536,7 +541,12 @@ export function PhoneFitRun({
               diagRef.current.renderFps = renderLoopFps(samples);
             },
             onDemoOver: () => {
+              void runSaveRef.current.complete();
               if (!cancelled) setDemoOver(true);
+            },
+            onEvent: (event) => {
+              if (!playingRef.current) return;
+              runSaveRef.current.pushEvent(event);
             },
             onRunBegin: () => {
               const bytes = new Uint32Array(1);
@@ -575,12 +585,14 @@ export function PhoneFitRun({
             },
             onUi: (state) => {
               if (cancelled) return;
+              void runSaveRef.current.setPaused(state.paused);
               setPaused(state.paused);
               setMuted(state.muted);
             },
             onFinished: (run) => {
               if (cancelled) return;
               playingRef.current = false;
+              void runSaveRef.current.complete();
               setGameOver({
                 score: run.score,
                 coins: run.tokens,

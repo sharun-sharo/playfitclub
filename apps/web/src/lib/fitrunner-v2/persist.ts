@@ -169,9 +169,12 @@ async function finishOpenWorkouts(userId: string) {
 }
 
 export async function startWorkout(userId: string) {
-  await assertCanStartGameplay(userId);
+  const decision = await assertCanStartGameplay(userId);
   await finishOpenWorkouts(userId);
-  const created = await getPrisma().workoutSession.create({ data: { userId, status: "ACTIVE" } });
+  // Demo is decided here from the account's billing state. The client never sends it.
+  const created = await getPrisma().workoutSession.create({
+    data: { userId, status: "ACTIVE", isDemo: decision.mode === "demo" },
+  });
   return { id: created.id };
 }
 
@@ -520,5 +523,6 @@ export async function listWorkoutHistory(userId: string) {
     xp: row.xpAwarded,
     calories: row.calories,
     eligible: row.eligible,
+    isDemo: row.isDemo,
   }));
 }
