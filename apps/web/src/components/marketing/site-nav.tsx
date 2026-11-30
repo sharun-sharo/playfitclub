@@ -36,8 +36,15 @@ function hrefFor(href: string, prefix: "" | "/") {
   return href.startsWith("#") ? `${prefix}${href}` : href;
 }
 
-function isCurrent(href: string, pathname: string) {
-  if (href.startsWith("#") || href.startsWith("/#")) return false;
+// Homepage sections that have a dedicated nav item, so Home yields to them while in view.
+const HOME_SECTION_IDS = ["how-it-works"];
+
+function isCurrent(href: string, pathname: string, homeSection: string | null) {
+  const hashIndex = href.indexOf("#");
+  if (hashIndex !== -1) {
+    return pathname === "/" && href.slice(hashIndex + 1) === homeSection;
+  }
+  if (href === "/" && pathname === "/" && homeSection) return false;
   return pathname === href;
 }
 
@@ -49,6 +56,7 @@ export function SiteNav({ prefix = "", logo = "footer" }: { prefix?: "" | "/"; l
   const pathname = usePathname();
   const [me, setMe] = useState<Me | null>(null);
   const [open, setOpen] = useState(false);
+  const [homeSection, setHomeSection] = useState<string | null>(null);
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -63,6 +71,40 @@ export function SiteNav({ prefix = "", logo = "footer" }: { prefix?: "" | "/"; l
 
   useEffect(() => {
     setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setHomeSection(null);
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.35;
+      let active: string | null = null;
+      for (const id of HOME_SECTION_IDS) {
+        const rect = document.getElementById(id)?.getBoundingClientRect();
+        if (rect && rect.top <= line && rect.bottom > line) {
+          active = id;
+          break;
+        }
+      }
+      setHomeSection(active);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", schedule);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -159,7 +201,7 @@ export function SiteNav({ prefix = "", logo = "footer" }: { prefix?: "" | "/"; l
               {links.map((link) => {
                 const href = hrefFor(link.href, prefix);
                 return (
-                  <NavLink key={link.label} href={href} current={isCurrent(href, pathname)} icon={link.icon}>
+                  <NavLink key={link.label} href={href} current={isCurrent(href, pathname, homeSection)} icon={link.icon}>
                     {link.label}
                   </NavLink>
                 );
@@ -167,7 +209,7 @@ export function SiteNav({ prefix = "", logo = "footer" }: { prefix?: "" | "/"; l
               {authLink ? (
                 <NavLink
                   href={hrefFor(authLink.href, prefix)}
-                  current={isCurrent(authLink.href, pathname)}
+                  current={isCurrent(authLink.href, pathname, homeSection)}
                   icon={authLink.icon}
                   className="fp-nav-login"
                 >
@@ -205,7 +247,7 @@ export function SiteNav({ prefix = "", logo = "footer" }: { prefix?: "" | "/"; l
                   <NavLink
                     key={link.label}
                     href={href}
-                    current={isCurrent(href, pathname)}
+                    current={isCurrent(href, pathname, homeSection)}
                     icon={link.icon}
                     onClick={() => close(false)}
                     style={{ "--fp-nav-i": index } as CSSProperties}
@@ -217,7 +259,7 @@ export function SiteNav({ prefix = "", logo = "footer" }: { prefix?: "" | "/"; l
               {authLink ? (
                 <NavLink
                   href={hrefFor(authLink.href, prefix)}
-                  current={isCurrent(authLink.href, pathname)}
+                  current={isCurrent(authLink.href, pathname, homeSection)}
                   icon={authLink.icon}
                   onClick={() => close(false)}
                   style={{ "--fp-nav-i": links.length } as CSSProperties}
