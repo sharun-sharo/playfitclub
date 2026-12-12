@@ -35,10 +35,10 @@ export default function WebcamGamesPage() {
         { name: "Webcam games", path: "/webcam-games" },
       ]}
       image={{
-        src: "/marketing/your-moves-in-the-game.png",
-        alt: "PlayFit Club motion detection: a squat with neon skeleton tracking mirrored by the game avatar — Your Moves in the Game.",
-        width: 819,
-        height: 545,
+        src: "/marketing/play-with-your-moves.jpg",
+        alt: "PlayFit Club how-to: full-body moves on phone and TV — open the game, calibrate, then run, jump, and squat to play.",
+        width: 1024,
+        height: 576,
       }}
       faqs={faqs}
       related={[
