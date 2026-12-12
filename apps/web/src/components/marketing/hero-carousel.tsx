@@ -27,9 +27,9 @@ const slides = [
     id: "squat",
     name: "Squat",
     live: "Mobile. Phone only.",
-    jpeg: "/marketing/hero-squat-workout.jpg",
-    png: "/marketing/hero-squat-workout.jpg",
-    alt: "Woman squatting in a living room while Fit Run plays on the TV — squat to duck with full-body motion play.",
+    jpeg: "/marketing/hero-squat-living-room.jpg",
+    png: "/marketing/hero-squat-living-room.jpg",
+    alt: "Woman in a living-room squat facing the TV, controlling the on-screen character during a SQUAT prompt.",
   },
 ] as const;
 
