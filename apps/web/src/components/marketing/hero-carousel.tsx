@@ -27,9 +27,9 @@ const slides = [
     id: "squat",
     name: "Squat",
     live: "Mobile. Phone only.",
-    jpeg: "/marketing/hero-squat-challenge.jpg",
-    png: "/marketing/hero-squat-challenge.jpg",
-    alt: "Woman performing a squat challenge in a neon-lit living room using the PlayFit Club mobile app on a giant vertical screen.",
+    jpeg: "/marketing/play-with-your-moves.jpg",
+    png: "/marketing/play-with-your-moves.jpg",
+    alt: "PlayFit Club how-to: full-body moves on phone and TV — open the game, calibrate, then run, jump, and squat to play.",
   },
 ] as const;
 
