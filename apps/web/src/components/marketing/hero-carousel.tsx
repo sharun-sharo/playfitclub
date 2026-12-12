@@ -27,9 +27,9 @@ const slides = [
     id: "squat",
     name: "Squat",
     live: "Mobile. Phone only.",
-    jpeg: "/marketing/play-with-your-moves.jpg",
-    png: "/marketing/play-with-your-moves.jpg",
-    alt: "PlayFit Club how-to: full-body moves on phone and TV — open the game, calibrate, then run, jump, and squat to play.",
+    jpeg: "/marketing/hero-squat-workout.jpg",
+    png: "/marketing/hero-squat-workout.jpg",
+    alt: "Woman squatting in a living room while Fit Run plays on the TV — squat to duck with full-body motion play.",
   },
 ] as const;
 
